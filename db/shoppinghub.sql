@@ -18,40 +18,40 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `shoppinghub`
+-- Database: shoppinghub
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `admin`
+-- Table structure for table admin
 --
 
-CREATE TABLE `admin` (
-  `admin_id` int(11) NOT NULL,
-  `firstname` varchar(50) DEFAULT NULL,
-  `lastname` varchar(50) DEFAULT NULL,
-  `email` varchar(100) DEFAULT NULL,
-  `phone` varchar(20) DEFAULT NULL,
-  `password` varchar(255) DEFAULT NULL,
-  `marital_status` enum('married','unmarried') DEFAULT NULL,
-  `image` varchar(255) DEFAULT NULL,
-  `type` varchar(50) DEFAULT NULL,
-  `address` text DEFAULT NULL,
-  `city` varchar(50) DEFAULT NULL,
-  `pincode` varchar(10) DEFAULT NULL,
-  `state` varchar(50) DEFAULT NULL,
-  `country` varchar(50) DEFAULT NULL,
-  `status` enum('active','inactive') DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE admin (
+  admin_id INTEGER NOT NULL,
+  firstname varchar(50) DEFAULT NULL,
+  lastname varchar(50) DEFAULT NULL,
+  email varchar(100) DEFAULT NULL,
+  phone varchar(20) DEFAULT NULL,
+  password varchar(255) DEFAULT NULL,
+  marital_status enum('married','unmarried') DEFAULT NULL,
+  image varchar(255) DEFAULT NULL,
+  type varchar(50) DEFAULT NULL,
+  address text DEFAULT NULL,
+  city varchar(50) DEFAULT NULL,
+  pincode varchar(10) DEFAULT NULL,
+  state varchar(50) DEFAULT NULL,
+  country varchar(50) DEFAULT NULL,
+  status enum('active','inactive') DEFAULT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `admin`
+-- Dumping data for table admin
 --
 
-INSERT INTO `admin` (`admin_id`, `firstname`, `lastname`, `email`, `phone`, `password`, `marital_status`, `image`, `type`, `address`, `city`, `pincode`, `state`, `country`, `status`, `created_at`, `updated_at`) VALUES
+INSERT INTO admin (admin_id, firstname, lastname, email, phone, password, marital_status, image, type, address, city, pincode, state, country, status, created_at, updated_at) VALUES
 (2, 'Avi', 'Roy', 's@gmail.com', '09641857774', '12345678', NULL, 'uploads/290859098_leader3.png', 'staff', 'Dinhata, Shital Bari Road, Word no - 5', 'Coochbehar', '736135', 'west bengal', 'India', 'active', '2025-03-13 21:52:41', '2025-03-15 16:06:28'),
 (3, 'Subham', 'Roy', 's1@gmail.com', '9641857775', '12345678', NULL, 'uploads/460057026_image-2.png', 'admin', 'Dinhata, Shitala Bari Road', 'Coochbehar', '736135', 'west bengal', 'India', 'active', '2025-03-13 21:56:12', '2025-03-15 15:34:44'),
 (4, 'Subham', 'Roy', 'admin@gmail.com', '9874563210', 'password', NULL, 'uploads/122909514_leader4.png', 'staff', 'Dinhata', 'Coochbehar', '736135', 'west bengal', 'India', 'active', '2025-03-13 22:46:22', '2025-03-13 22:46:34');
@@ -59,24 +59,24 @@ INSERT INTO `admin` (`admin_id`, `firstname`, `lastname`, `email`, `phone`, `pas
 -- --------------------------------------------------------
 
 --
--- Table structure for table `carousel`
+-- Table structure for table carousel
 --
 
-CREATE TABLE `carousel` (
-  `id` int(11) NOT NULL,
-  `carousel_name` varchar(50) DEFAULT NULL,
-  `title` varchar(50) DEFAULT NULL,
-  `subtitle` varchar(50) DEFAULT NULL,
-  `status` varchar(50) DEFAULT NULL,
-  `image` varchar(255) DEFAULT NULL,
-  `time` timestamp NULL DEFAULT NULL
+CREATE TABLE carousel (
+  id INTEGER NOT NULL,
+  carousel_name varchar(50) DEFAULT NULL,
+  title varchar(50) DEFAULT NULL,
+  subtitle varchar(50) DEFAULT NULL,
+  status varchar(50) DEFAULT NULL,
+  image varchar(255) DEFAULT NULL,
+  time timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `carousel`
+-- Dumping data for table carousel
 --
 
-INSERT INTO `carousel` (`id`, `carousel_name`, `title`, `subtitle`, `status`, `image`, `time`) VALUES
+INSERT INTO carousel (id, carousel_name, title, subtitle, status, image, time) VALUES
 (3, 'Chair-slider-2', 'Upto 50% discount', 'Selling start from Tomorrow 8pm', 'active', 'uploads/919260767_hero-slider-2.jpg', NULL),
 (4, 'Watches', 'Best Price', 'Buy Soon', 'active', 'uploads/861848354_hero-slider-1.jpg', NULL),
 (5, 'Electronic-Slider-2', 'Upto 50% discount', 'Best Price for You', 'inactive', 'uploads/424357051_hero-slider-2.jpg', NULL);
@@ -84,20 +84,20 @@ INSERT INTO `carousel` (`id`, `carousel_name`, `title`, `subtitle`, `status`, `i
 -- --------------------------------------------------------
 
 --
--- Table structure for table `carts`
+-- Table structure for table carts
 --
 
-CREATE TABLE `carts` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+CREATE TABLE carts (
+  id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `carts`
+-- Dumping data for table carts
 --
 
-INSERT INTO `carts` (`id`, `user_id`, `created_at`) VALUES
+INSERT INTO carts (id, user_id, created_at) VALUES
 (36, 49, '2025-04-21 12:49:37'),
 (37, 49, '2025-04-21 12:49:42'),
 (38, 49, '2025-04-21 12:55:23'),
@@ -110,44 +110,44 @@ INSERT INTO `carts` (`id`, `user_id`, `created_at`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cart_items`
+-- Table structure for table cart_items
 --
 
-CREATE TABLE `cart_items` (
-  `id` int(11) NOT NULL,
-  `cart_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `qty` int(11) DEFAULT 1,
-  `added_at` timestamp NOT NULL DEFAULT current_timestamp()
+CREATE TABLE cart_items (
+  id INTEGER NOT NULL,
+  cart_id INTEGER NOT NULL,
+  product_id INTEGER NOT NULL,
+  qty INTEGER DEFAULT 1,
+  added_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `cart_items`
+-- Dumping data for table cart_items
 --
 
-INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `qty`, `added_at`) VALUES
+INSERT INTO cart_items (id, cart_id, product_id, qty, added_at) VALUES
 (174, 40, 16, 2, '2025-04-23 19:54:44'),
 (177, 40, 10, 1, '2025-04-23 19:57:34');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `categories`
+-- Table structure for table categories
 --
 
-CREATE TABLE `categories` (
-  `id` int(11) NOT NULL,
-  `c_name` varchar(255) NOT NULL,
-  `status` varchar(50) DEFAULT NULL,
-  `create_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE categories (
+  id INTEGER NOT NULL,
+  c_name varchar(255) NOT NULL,
+  status varchar(50) DEFAULT NULL,
+  create_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  update_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `categories`
+-- Dumping data for table categories
 --
 
-INSERT INTO `categories` (`id`, `c_name`, `status`, `create_at`, `update_at`) VALUES
+INSERT INTO categories (id, c_name, status, create_at, update_at) VALUES
 (10, 'Home Accessories', 'active', '2025-03-10 16:15:41', '2025-03-10 16:15:41'),
 (11, 'Cosmatics', 'active', '2025-03-10 16:15:41', '2025-03-10 16:15:41'),
 (12, 'Electronics', 'active', '2025-03-10 16:15:41', '2025-03-10 16:15:41'),
@@ -157,29 +157,29 @@ INSERT INTO `categories` (`id`, `c_name`, `status`, `create_at`, `update_at`) VA
 -- --------------------------------------------------------
 
 --
--- Table structure for table `orders`
+-- Table structure for table orders
 --
 
-CREATE TABLE `orders` (
-  `order_id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `order_date` timestamp NOT NULL DEFAULT current_timestamp(),
-  `total_amount` decimal(10,2) NOT NULL,
-  `status` varchar(50) DEFAULT 'pending',
-  `payment_status` enum('paid','unpaid','refunded') DEFAULT 'unpaid',
-  `name` text NOT NULL,
-  `shipping_address` text NOT NULL,
-  `billing_address` text DEFAULT NULL,
-  `customer_notes` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE orders (
+  order_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  order_date timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  total_amount decimal(10,2) NOT NULL,
+  status varchar(50) DEFAULT 'pending',
+  payment_status enum('paid','unpaid','refunded') DEFAULT 'unpaid',
+  name text NOT NULL,
+  shipping_address text NOT NULL,
+  billing_address text DEFAULT NULL,
+  customer_notes text DEFAULT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `orders`
+-- Dumping data for table orders
 --
 
-INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `status`, `payment_status`, `name`, `shipping_address`, `billing_address`, `customer_notes`, `created_at`, `updated_at`) VALUES
+INSERT INTO orders (order_id, user_id, order_date, total_amount, status, payment_status, name, shipping_address, billing_address, customer_notes, created_at, updated_at) VALUES
 (89, 58, '2025-04-24 19:51:20', 72196.00, 'shipped', 'paid', 'Subham Sarkar', 'Dinhata, Coochbehar, west bengal, India, 736135, 9641857774, subham@gmail.com', NULL, NULL, '2025-04-24 19:51:20', '2025-04-24 20:09:20'),
 (90, 58, '2025-04-24 19:53:16', 871.00, 'completed', 'paid', 'Pratik Sarkar', 'Mahisbatan, Sector 5, Salt lake, west bengal, India, 700102, 9879944991, durjoy@gmail.com', NULL, NULL, '2025-04-24 19:53:16', '2025-04-24 20:07:21'),
 (91, 50, '2025-04-24 20:16:33', 14799.00, 'shipped', 'unpaid', 'Ashoka Roy', 'Dinhata, Shital Bari Road, Word no - 5, Coochbehar, west bengal, India, 736135, 9932639491, ashok@gmail.com', NULL, NULL, '2025-04-24 20:16:33', '2025-04-24 20:17:35');
@@ -187,23 +187,23 @@ INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `stat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `order_items`
+-- Table structure for table order_items
 --
 
-CREATE TABLE `order_items` (
-  `order_item_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `quantity` int(11) NOT NULL,
-  `unit_price` decimal(10,2) NOT NULL,
-  `subtotal` decimal(10,2) NOT NULL
+CREATE TABLE order_items (
+  order_item_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL,
+  product_id INTEGER NOT NULL,
+  quantity INTEGER NOT NULL,
+  unit_price decimal(10,2) NOT NULL,
+  subtotal decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `order_items`
+-- Dumping data for table order_items
 --
 
-INSERT INTO `order_items` (`order_item_id`, `order_id`, `product_id`, `quantity`, `unit_price`, `subtotal`) VALUES
+INSERT INTO order_items (order_item_id, order_id, product_id, quantity, unit_price, subtotal) VALUES
 (42, 89, 22, 2, 4669.00, 9338.00),
 (43, 89, 23, 2, 4223.00, 8446.00),
 (44, 89, 21, 1, 110.00, 110.00),
@@ -221,22 +221,22 @@ INSERT INTO `order_items` (`order_item_id`, `order_id`, `product_id`, `quantity`
 -- --------------------------------------------------------
 
 --
--- Table structure for table `order_status_history`
+-- Table structure for table order_status_history
 --
 
-CREATE TABLE `order_status_history` (
-  `history_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `status` varchar(50) NOT NULL,
-  `status_date` timestamp NOT NULL DEFAULT current_timestamp(),
-  `notes` text DEFAULT NULL
+CREATE TABLE order_status_history (
+  history_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL,
+  status varchar(50) NOT NULL,
+  status_date timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  notes text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `order_status_history`
+-- Dumping data for table order_status_history
 --
 
-INSERT INTO `order_status_history` (`history_id`, `order_id`, `status`, `status_date`, `notes`) VALUES
+INSERT INTO order_status_history (history_id, order_id, status, status_date, notes) VALUES
 (37, 89, 'pending', '2025-04-24 19:51:20', NULL),
 (38, 90, 'pending', '2025-04-24 19:53:16', NULL),
 (39, 91, 'pending', '2025-04-24 20:16:33', NULL),
@@ -245,24 +245,24 @@ INSERT INTO `order_status_history` (`history_id`, `order_id`, `status`, `status_
 -- --------------------------------------------------------
 
 --
--- Table structure for table `payments`
+-- Table structure for table payments
 --
 
-CREATE TABLE `payments` (
-  `payment_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `amount` decimal(10,2) NOT NULL,
-  `payment_method` enum('credit_card','paypal','cod','upi','bank_transfer') NOT NULL,
-  `transaction_id` varchar(100) DEFAULT NULL,
-  `status` text DEFAULT 'pending',
-  `payment_date` timestamp NOT NULL DEFAULT current_timestamp()
+CREATE TABLE payments (
+  payment_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL,
+  amount decimal(10,2) NOT NULL,
+  payment_method enum('credit_card','paypal','cod','upi','bank_transfer') NOT NULL,
+  transaction_id varchar(100) DEFAULT NULL,
+  status text DEFAULT 'pending',
+  payment_date timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `payments`
+-- Dumping data for table payments
 --
 
-INSERT INTO `payments` (`payment_id`, `order_id`, `amount`, `payment_method`, `transaction_id`, `status`, `payment_date`) VALUES
+INSERT INTO payments (payment_id, order_id, amount, payment_method, transaction_id, status, payment_date) VALUES
 (69, 89, 72196.00, 'credit_card', NULL, 'paid', '2025-04-24 19:51:20'),
 (70, 90, 871.00, 'cod', NULL, 'unpaid', '2025-04-24 19:53:16'),
 (71, 91, 14799.00, 'cod', NULL, 'unpaid', '2025-04-24 20:16:33');
@@ -270,34 +270,34 @@ INSERT INTO `payments` (`payment_id`, `order_id`, `amount`, `payment_method`, `t
 -- --------------------------------------------------------
 
 --
--- Table structure for table `products`
+-- Table structure for table products
 --
 
-CREATE TABLE `products` (
-  `id` int(11) NOT NULL,
-  `name` varchar(255) NOT NULL,
-  `c_id` int(11) NOT NULL,
-  `brand_name` varchar(255) NOT NULL,
-  `mrp_price` decimal(10,2) NOT NULL,
-  `price` decimal(10,2) NOT NULL,
-  `reviews` int(11) DEFAULT 0,
-  `description` text DEFAULT NULL,
-  `long_description` text DEFAULT NULL,
-  `stock` int(11) NOT NULL,
-  `status` enum('active','inactive') DEFAULT 'active',
-  `image` varchar(255) DEFAULT NULL,
-  `image1` varchar(255) DEFAULT NULL,
-  `image2` varchar(255) DEFAULT NULL,
-  `image3` varchar(255) DEFAULT NULL,
-  `create_at` datetime DEFAULT NULL,
-  `update_at` datetime DEFAULT NULL
+CREATE TABLE products (
+  id INTEGER NOT NULL,
+  name varchar(255) NOT NULL,
+  c_id INTEGER NOT NULL,
+  brand_name varchar(255) NOT NULL,
+  mrp_price decimal(10,2) NOT NULL,
+  price decimal(10,2) NOT NULL,
+  reviews INTEGER DEFAULT 0,
+  description text DEFAULT NULL,
+  long_description text DEFAULT NULL,
+  stock INTEGER NOT NULL,
+  status enum('active','inactive') DEFAULT 'active',
+  image varchar(255) DEFAULT NULL,
+  image1 varchar(255) DEFAULT NULL,
+  image2 varchar(255) DEFAULT NULL,
+  image3 varchar(255) DEFAULT NULL,
+  create_at datetime DEFAULT NULL,
+  update_at datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `products`
+-- Dumping data for table products
 --
 
-INSERT INTO `products` (`id`, `name`, `c_id`, `brand_name`, `mrp_price`, `price`, `reviews`, `description`, `long_description`, `stock`, `status`, `image`, `image1`, `image2`, `image3`, `create_at`, `update_at`) VALUES
+INSERT INTO products (id, name, c_id, brand_name, mrp_price, price, reviews, description, long_description, stock, status, image, image1, image2, image3, create_at, update_at) VALUES
 (1, 'Wall Clock', 10, 'Miton', 500.00, 400.00, 4, '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', 52, 'inactive', 'uploads/651860635_default-3.jpg', 'uploads/596355742_default-3.jpg', 'uploads/546639862_default-3.jpg', 'uploads/356141500_default-3.jpg', '2025-03-10 08:36:06', '2025-03-10 14:54:38'),
 (3, 'Camera', 12, 'Sony', 3880.00, 2500.00, 1, '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', 10, 'active', 'uploads/889020673_default-11.jpg', 'uploads/833885719_default-11.jpg', 'uploads/824472876_default-11.jpg', 'uploads/904812724_default-11.jpg', '2025-03-10 09:18:22', '2025-03-10 16:24:05'),
 (4, 'Stell Chair', 10, 'Tata Stell', 599.00, 499.00, 5, '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', '🎯 Key Changes & Benefits:\r\n✔️ No need for external CSS (all styles applied inline).\r\n✔️ Ensures consistent styles when images are dynamically added.\r\n✔️ Easy to modify styles directly in the script.\r\n\r\n🚀 Now, each preview image will have the correct styles automatically! 🎉 Let me know if you need further tweaks. 😊', 50, 'active', 'uploads/750685153_default-1.jpg', 'uploads/926556215_default-1.jpg', 'uploads/712196849_default-1.jpg', 'uploads/692003138_default-1.jpg', '2025-03-10 09:19:48', '2025-03-10 09:19:48'),
@@ -323,28 +323,28 @@ INSERT INTO `products` (`id`, `name`, `c_id`, `brand_name`, `mrp_price`, `price`
 -- --------------------------------------------------------
 
 --
--- Table structure for table `shipping`
+-- Table structure for table shipping
 --
 
-CREATE TABLE `shipping` (
-  `shipping_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `tracking_number` varchar(100) NOT NULL,
-  `carrier` varchar(50) NOT NULL,
-  `status` varchar(50) NOT NULL DEFAULT 'pending',
-  `estimated_delivery` date DEFAULT NULL,
-  `actual_delivery` datetime DEFAULT NULL,
-  `shipping_date` datetime NOT NULL,
-  `delivery_date` datetime DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE shipping (
+  shipping_id INTEGER NOT NULL,
+  order_id INTEGER NOT NULL,
+  tracking_number varchar(100) NOT NULL,
+  carrier varchar(50) NOT NULL,
+  status varchar(50) NOT NULL DEFAULT 'pending',
+  estimated_delivery date DEFAULT NULL,
+  actual_delivery datetime DEFAULT NULL,
+  shipping_date datetime NOT NULL,
+  delivery_date datetime DEFAULT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `shipping`
+-- Dumping data for table shipping
 --
 
-INSERT INTO `shipping` (`shipping_id`, `order_id`, `tracking_number`, `carrier`, `status`, `estimated_delivery`, `actual_delivery`, `shipping_date`, `delivery_date`, `created_at`, `updated_at`) VALUES
+INSERT INTO shipping (shipping_id, order_id, tracking_number, carrier, status, estimated_delivery, actual_delivery, shipping_date, delivery_date, created_at, updated_at) VALUES
 (3, 90, '100', 'E-kart', 'failed', '2025-04-30', NULL, '2025-04-25 01:25:00', NULL, '2025-04-24 19:55:43', '2025-04-24 20:08:14'),
 (4, 89, '101', 'E-kart', 'pending', '2025-05-25', NULL, '2025-04-25 01:39:00', NULL, '2025-04-24 20:09:20', '2025-04-24 20:09:20'),
 (5, 91, '102', 'E-kart', 'out_for_delivery', '2025-04-28', '2025-04-27 02:02:00', '2025-04-25 01:47:00', NULL, '2025-04-24 20:17:35', '2025-04-24 20:32:47');
@@ -352,36 +352,36 @@ INSERT INTO `shipping` (`shipping_id`, `order_id`, `tracking_number`, `carrier`,
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Table structure for table users
 --
 
-CREATE TABLE `users` (
-  `user_id` int(11) NOT NULL,
-  `firstname` varchar(50) DEFAULT NULL,
-  `lastname` varchar(50) DEFAULT NULL,
-  `email` varchar(100) DEFAULT NULL,
-  `phone` varchar(20) DEFAULT NULL,
-  `password` varchar(255) DEFAULT NULL,
-  `address` text DEFAULT NULL,
-  `city` varchar(50) DEFAULT NULL,
-  `pincode` varchar(10) DEFAULT NULL,
-  `state` varchar(50) DEFAULT NULL,
-  `country` varchar(50) DEFAULT NULL,
-  `status` varchar(50) NOT NULL DEFAULT 'active',
-  `address2` text DEFAULT NULL,
-  `city2` varchar(50) DEFAULT NULL,
-  `pincode2` varchar(10) DEFAULT NULL,
-  `state2` varchar(50) DEFAULT NULL,
-  `country2` varchar(50) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE users (
+  user_id INTEGER NOT NULL,
+  firstname varchar(50) DEFAULT NULL,
+  lastname varchar(50) DEFAULT NULL,
+  email varchar(100) DEFAULT NULL,
+  phone varchar(20) DEFAULT NULL,
+  password varchar(255) DEFAULT NULL,
+  address text DEFAULT NULL,
+  city varchar(50) DEFAULT NULL,
+  pincode varchar(10) DEFAULT NULL,
+  state varchar(50) DEFAULT NULL,
+  country varchar(50) DEFAULT NULL,
+  status varchar(50) NOT NULL DEFAULT 'active',
+  address2 text DEFAULT NULL,
+  city2 varchar(50) DEFAULT NULL,
+  pincode2 varchar(10) DEFAULT NULL,
+  state2 varchar(50) DEFAULT NULL,
+  country2 varchar(50) DEFAULT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Dumping data for table users
 --
 
-INSERT INTO `users` (`user_id`, `firstname`, `lastname`, `email`, `phone`, `password`, `address`, `city`, `pincode`, `state`, `country`, `status`, `address2`, `city2`, `pincode2`, `state2`, `country2`, `created_at`, `updated_at`) VALUES
+INSERT INTO users (user_id, firstname, lastname, email, phone, password, address, city, pincode, state, country, status, address2, city2, pincode2, state2, country2, created_at, updated_at) VALUES
 (44, 'Subham', 'Saha', 'gtyfgtyf@gmail.com1', '1', '$2y$10$.LAigT6kVmiHGvfPQGHfTOdsW78Tq/uTt10WYatX.5NxWv8DnfUHu', 'Dinhata, Gopal Nagar', 'Coochbehar', '736135', 'west bengal', 'India', 'inactive', 'Dinhata, Shitala Bari Road, Ward no 5', 'Coochbehar', '736135', 'west bengal', 'India', '2025-03-14 19:55:22', '2025-04-23 20:03:03'),
 (45, 'Amir', 'Rahoman', 'sdaihh@gmail.com1', '5', '$2y$10$YfNelMU53xNk9VqqesyHWOhK2csAN867WyUgVg.7esrHObN2sBgIe', 'Mahisbatan, Sector 5', 'Salt lake', '700102', 'west bengal', 'India', 'inactive', 'Dinhata', 'Coochbehar', '736135', 'west bengal', 'India', '2025-03-14 20:14:32', '2025-04-23 20:02:39'),
 (49, 'Amal', 'Das', 'dash@gmail.com', '5236541425', '$2y$10$7PqbH0L6za420SqS9p.7Ge2zMIVyZlpzPz/FPz.rr5B4DKQewfFsG', NULL, NULL, NULL, NULL, NULL, 'active', NULL, NULL, NULL, NULL, NULL, '2025-04-19 13:25:44', '2025-04-23 20:02:10'),
@@ -392,22 +392,22 @@ INSERT INTO `users` (`user_id`, `firstname`, `lastname`, `email`, `phone`, `pass
 -- --------------------------------------------------------
 
 --
--- Table structure for table `wishlists`
+-- Table structure for table wishlists
 --
 
-CREATE TABLE `wishlists` (
-  `wishlist_id` int(11) NOT NULL,
-  `user_id` int(11) DEFAULT NULL,
-  `product_id` int(11) DEFAULT NULL,
-  `create_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE wishlists (
+  wishlist_id INTEGER NOT NULL,
+  user_id INTEGER DEFAULT NULL,
+  product_id INTEGER DEFAULT NULL,
+  create_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  update_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `wishlists`
+-- Dumping data for table wishlists
 --
 
-INSERT INTO `wishlists` (`wishlist_id`, `user_id`, `product_id`, `create_at`, `update_at`) VALUES
+INSERT INTO wishlists (wishlist_id, user_id, product_id, create_at, update_at) VALUES
 (16, 44, 3, '2025-03-21 18:45:09', '2025-03-21 18:45:09'),
 (17, 44, 10, '2025-03-21 18:47:50', '2025-03-21 18:47:50'),
 (36, 44, 22, '2025-03-21 21:48:22', '2025-03-21 21:48:22'),
@@ -442,234 +442,234 @@ INSERT INTO `wishlists` (`wishlist_id`, `user_id`, `product_id`, `create_at`, `u
 --
 
 --
--- Indexes for table `admin`
+-- Indexes for table admin
 --
-ALTER TABLE `admin`
-  ADD PRIMARY KEY (`admin_id`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `phone` (`phone`);
+ALTER TABLE admin
+  ADD PRIMARY KEY (admin_id),
+  ADD UNIQUE KEY email (email),
+  ADD UNIQUE KEY phone (phone);
 
 --
--- Indexes for table `carousel`
+-- Indexes for table carousel
 --
-ALTER TABLE `carousel`
-  ADD PRIMARY KEY (`id`);
+ALTER TABLE carousel
+  ADD PRIMARY KEY (id);
 
 --
--- Indexes for table `carts`
+-- Indexes for table carts
 --
-ALTER TABLE `carts`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `user_id` (`user_id`);
+ALTER TABLE carts
+  ADD PRIMARY KEY (id),
+  ADD KEY user_id (user_id);
 
 --
--- Indexes for table `cart_items`
+-- Indexes for table cart_items
 --
-ALTER TABLE `cart_items`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `cart_id` (`cart_id`),
-  ADD KEY `product_id` (`product_id`);
+ALTER TABLE cart_items
+  ADD PRIMARY KEY (id),
+  ADD KEY cart_id (cart_id),
+  ADD KEY product_id (product_id);
 
 --
--- Indexes for table `categories`
+-- Indexes for table categories
 --
-ALTER TABLE `categories`
-  ADD PRIMARY KEY (`id`);
+ALTER TABLE categories
+  ADD PRIMARY KEY (id);
 
 --
--- Indexes for table `orders`
+-- Indexes for table orders
 --
-ALTER TABLE `orders`
-  ADD PRIMARY KEY (`order_id`),
-  ADD KEY `user_id` (`user_id`);
+ALTER TABLE orders
+  ADD PRIMARY KEY (order_id),
+  ADD KEY user_id (user_id);
 
 --
--- Indexes for table `order_items`
+-- Indexes for table order_items
 --
-ALTER TABLE `order_items`
-  ADD PRIMARY KEY (`order_item_id`),
-  ADD KEY `order_id` (`order_id`),
-  ADD KEY `product_id` (`product_id`);
+ALTER TABLE order_items
+  ADD PRIMARY KEY (order_item_id),
+  ADD KEY order_id (order_id),
+  ADD KEY product_id (product_id);
 
 --
--- Indexes for table `order_status_history`
+-- Indexes for table order_status_history
 --
-ALTER TABLE `order_status_history`
-  ADD PRIMARY KEY (`history_id`),
-  ADD KEY `order_id` (`order_id`);
+ALTER TABLE order_status_history
+  ADD PRIMARY KEY (history_id),
+  ADD KEY order_id (order_id);
 
 --
--- Indexes for table `payments`
+-- Indexes for table payments
 --
-ALTER TABLE `payments`
-  ADD PRIMARY KEY (`payment_id`),
-  ADD KEY `order_id` (`order_id`);
+ALTER TABLE payments
+  ADD PRIMARY KEY (payment_id),
+  ADD KEY order_id (order_id);
 
 --
--- Indexes for table `products`
+-- Indexes for table products
 --
-ALTER TABLE `products`
-  ADD PRIMARY KEY (`id`);
+ALTER TABLE products
+  ADD PRIMARY KEY (id);
 
 --
--- Indexes for table `shipping`
+-- Indexes for table shipping
 --
-ALTER TABLE `shipping`
-  ADD PRIMARY KEY (`shipping_id`),
-  ADD KEY `order_id` (`order_id`);
+ALTER TABLE shipping
+  ADD PRIMARY KEY (shipping_id),
+  ADD KEY order_id (order_id);
 
 --
--- Indexes for table `users`
+-- Indexes for table users
 --
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`user_id`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `phone` (`phone`);
+ALTER TABLE users
+  ADD PRIMARY KEY (user_id),
+  ADD UNIQUE KEY email (email),
+  ADD UNIQUE KEY phone (phone);
 
 --
--- Indexes for table `wishlists`
+-- Indexes for table wishlists
 --
-ALTER TABLE `wishlists`
-  ADD PRIMARY KEY (`wishlist_id`),
-  ADD KEY `user_id` (`user_id`),
-  ADD KEY `product_id` (`product_id`);
+ALTER TABLE wishlists
+  ADD PRIMARY KEY (wishlist_id),
+  ADD KEY user_id (user_id),
+  ADD KEY product_id (product_id);
 
 --
 -- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT for table `admin`
+-- AUTO_INCREMENT for table admin
 --
-ALTER TABLE `admin`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+ALTER TABLE admin
+  MODIFY admin_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `carousel`
+-- AUTO_INCREMENT for table carousel
 --
-ALTER TABLE `carousel`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+ALTER TABLE carousel
+  MODIFY id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `carts`
+-- AUTO_INCREMENT for table carts
 --
-ALTER TABLE `carts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+ALTER TABLE carts
+  MODIFY id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
 
 --
--- AUTO_INCREMENT for table `cart_items`
+-- AUTO_INCREMENT for table cart_items
 --
-ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=204;
+ALTER TABLE cart_items
+  MODIFY id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=204;
 
 --
--- AUTO_INCREMENT for table `categories`
+-- AUTO_INCREMENT for table categories
 --
-ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+ALTER TABLE categories
+  MODIFY id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
--- AUTO_INCREMENT for table `orders`
+-- AUTO_INCREMENT for table orders
 --
-ALTER TABLE `orders`
-  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=92;
+ALTER TABLE orders
+  MODIFY order_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=92;
 
 --
--- AUTO_INCREMENT for table `order_items`
+-- AUTO_INCREMENT for table order_items
 --
-ALTER TABLE `order_items`
-  MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+ALTER TABLE order_items
+  MODIFY order_item_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
--- AUTO_INCREMENT for table `order_status_history`
+-- AUTO_INCREMENT for table order_status_history
 --
-ALTER TABLE `order_status_history`
-  MODIFY `history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+ALTER TABLE order_status_history
+  MODIFY history_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
--- AUTO_INCREMENT for table `payments`
+-- AUTO_INCREMENT for table payments
 --
-ALTER TABLE `payments`
-  MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
+ALTER TABLE payments
+  MODIFY payment_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
--- AUTO_INCREMENT for table `products`
+-- AUTO_INCREMENT for table products
 --
-ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+ALTER TABLE products
+  MODIFY id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
--- AUTO_INCREMENT for table `shipping`
+-- AUTO_INCREMENT for table shipping
 --
-ALTER TABLE `shipping`
-  MODIFY `shipping_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+ALTER TABLE shipping
+  MODIFY shipping_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT for table users
 --
-ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
+ALTER TABLE users
+  MODIFY user_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
--- AUTO_INCREMENT for table `wishlists`
+-- AUTO_INCREMENT for table wishlists
 --
-ALTER TABLE `wishlists`
-  MODIFY `wishlist_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=85;
+ALTER TABLE wishlists
+  MODIFY wishlist_id INTEGER NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=85;
 
 --
 -- Constraints for dumped tables
 --
 
 --
--- Constraints for table `carts`
+-- Constraints for table carts
 --
-ALTER TABLE `carts`
-  ADD CONSTRAINT `carts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+ALTER TABLE carts
+  ADD CONSTRAINT carts_ibfk_1 FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE;
 
 --
--- Constraints for table `cart_items`
+-- Constraints for table cart_items
 --
-ALTER TABLE `cart_items`
-  ADD CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`cart_id`) REFERENCES `carts` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `cart_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
+ALTER TABLE cart_items
+  ADD CONSTRAINT cart_items_ibfk_1 FOREIGN KEY (cart_id) REFERENCES carts (id) ON DELETE CASCADE,
+  ADD CONSTRAINT cart_items_ibfk_2 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE;
 
 --
--- Constraints for table `orders`
+-- Constraints for table orders
 --
-ALTER TABLE `orders`
-  ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+ALTER TABLE orders
+  ADD CONSTRAINT orders_ibfk_1 FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE;
 
 --
--- Constraints for table `order_items`
+-- Constraints for table order_items
 --
-ALTER TABLE `order_items`
-  ADD CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
+ALTER TABLE order_items
+  ADD CONSTRAINT order_items_ibfk_1 FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE,
+  ADD CONSTRAINT order_items_ibfk_2 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE;
 
 --
--- Constraints for table `order_status_history`
+-- Constraints for table order_status_history
 --
-ALTER TABLE `order_status_history`
-  ADD CONSTRAINT `order_status_history_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE;
+ALTER TABLE order_status_history
+  ADD CONSTRAINT order_status_history_ibfk_1 FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE;
 
 --
--- Constraints for table `payments`
+-- Constraints for table payments
 --
-ALTER TABLE `payments`
-  ADD CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE;
+ALTER TABLE payments
+  ADD CONSTRAINT payments_ibfk_1 FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE;
 
 --
--- Constraints for table `shipping`
+-- Constraints for table shipping
 --
-ALTER TABLE `shipping`
-  ADD CONSTRAINT `shipping_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE shipping
+  ADD CONSTRAINT shipping_ibfk_1 FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `wishlists`
+-- Constraints for table wishlists
 --
-ALTER TABLE `wishlists`
-  ADD CONSTRAINT `wishlists_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `wishlists_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
+ALTER TABLE wishlists
+  ADD CONSTRAINT wishlists_ibfk_1 FOREIGN KEY (user_id) REFERENCES users (user_id),
+  ADD CONSTRAINT wishlists_ibfk_2 FOREIGN KEY (product_id) REFERENCES products (id);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

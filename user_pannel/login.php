@@ -30,7 +30,7 @@ if (isset($_POST['login'])) {
             $_SESSION['user_phone'] = $row['phone'];
 
             // Redirect to index page
-            // header("Location: index.php");
+            // header("Location: index.php");   
             // exit();
             echo "<script>window.location.href='login.php';</script>";
             exit();

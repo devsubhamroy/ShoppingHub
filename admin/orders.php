@@ -79,9 +79,10 @@ $sql_run = mysqli_query($conn, $sql);
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span class="badge bg-<?=
-                                                                            $order['payment_status'] == 'paid' ? 'success' : ($order['payment_status'] == 'refunded' ? 'info' : 'danger')
-                                                                            ?>">
+                                                    <span class="badge bg-
+                                                    <?= 
+                                                    $order['payment_status'] == 'paid' ? 'success' : ($order['payment_status'] == 'refunded' ? 'info' : 'danger')
+                                                    ?>">
                                                         <?= ucfirst($order['payment_status']) ?>
                                                     </span>
                                                 </td>
@@ -220,7 +221,9 @@ $sql_run = mysqli_query($conn, $sql);
             "autoWidth": false,
             "responsive": true,
             "pageLength": 10,
-            "order": [[0, 'desc']],
+            "order": [
+                [0, 'desc']
+            ],
             "lengthMenu": [
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
