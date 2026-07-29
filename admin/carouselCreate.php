@@ -1,16 +1,18 @@
 <?php
-include 'includes/header.php';
-include 'includes/navbar.php';
-include 'includes/sidebar.php';
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
-if (isset($_POST['submit'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $is_ajax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+
+    if ($is_ajax) {
+        header('Content-Type: application/json');
+    }
+
     // Retrieve and sanitize form data
-    $banner = mysqli_real_escape_string($conn, $_POST['name']);
-    $subtitle = mysqli_real_escape_string($conn, $_POST['subtitle']); // Use category ID instead of name
-    $title = mysqli_real_escape_string($conn, $_POST['title']);
-    
-    $status = mysqli_real_escape_string($conn, $_POST['status']);
+    $banner = isset($_POST['name']) ? mysqli_real_escape_string($conn, $_POST['name']) : '';
+    $subtitle = isset($_POST['subtitle']) ? mysqli_real_escape_string($conn, $_POST['subtitle']) : '';
+    $title = isset($_POST['title']) ? mysqli_real_escape_string($conn, $_POST['title']) : '';
+    $status = isset($_POST['status']) ? mysqli_real_escape_string($conn, $_POST['status']) : '';
 
     // Handle image upload
     if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
@@ -24,22 +26,53 @@ if (isset($_POST['submit'])) {
             $sql = "INSERT INTO `carousel`(`carousel_name`, `title`, `subtitle`, `status`, `image`) VALUES ('$banner','$subtitle','$title','$status','$file_path')";
 
             if (mysqli_query($conn, $sql)) {
-                echo "<script>
-                        alert('Product added successfully!');
-                        window.location.href = 'carousel.php';
-                    </script>";
+                if ($is_ajax) {
+                    echo json_encode([
+                        'status' => 'success',
+                        'message' => 'Product added successfully!'
+                    ]);
+                } else {
+                    echo "<script>
+                            alert('Product added successfully!');
+                            window.location.href = 'carousel.php';
+                        </script>";
+                }
             } else {
-                echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
+                if ($is_ajax) {
+                    echo json_encode([
+                        'status' => 'error',
+                        'message' => 'Error: ' . mysqli_error($conn)
+                    ]);
+                } else {
+                    echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
+                }
             }
         } else {
-            echo "<script>alert('Error uploading file.');</script>";
+            if ($is_ajax) {
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'Error uploading file.'
+                ]);
+            } else {
+                echo "<script>alert('Error uploading file.');</script>";
+            }
         }
     } else {
-        echo "<script>alert('No file uploaded or there was an error during the upload.');</script>";
+        if ($is_ajax) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'No file uploaded or there was an error during the upload.'
+            ]);
+        } else {
+            echo "<script>alert('No file uploaded or there was an error during the upload.');</script>";
+        }
     }
+    exit;
 }
 
-
+include 'includes/header.php';
+include 'includes/navbar.php';
+include 'includes/sidebar.php';
 ?>
 
 <!-- <!DOCTYPE html>
@@ -49,7 +82,7 @@ if (isset($_POST['submit'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Product</title>
-    <!-- Add your CSS and JS files here -->
+    Add your CSS and JS files here -->
 <!-- </head>  -->
 
 <body>
@@ -76,7 +109,7 @@ if (isset($_POST['submit'])) {
                     <div class="card-header">
                         <h3 class="card-title">Add Banner</h3>
                     </div>
-                    <form method="post" enctype="multipart/form-data">
+                    <form id="carouselForm" method="post" enctype="multipart/form-data">
                         <div class="card-body">
                             <div class="form-group">
                                 <label for="banner">Banner Name:</label>
@@ -113,6 +146,47 @@ if (isset($_POST['submit'])) {
             </div>
         </main>
     </div>
+
+    <script>
+    $(document).ready(function() {
+        $('#carouselForm').on('submit', function(e) {
+            e.preventDefault(); // Prevent standard form submit
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: 'carouselCreate.php',          // Target URL / API route
+                type: 'POST',                       // HTTP Method: POST
+                data: formData,                     // Form data sent to server
+                dataType: 'json',                   // Format of data expected back from server
+                processData: false,                 // Required for FormData
+                contentType: false,                 // Required for FormData
+                
+                beforeSend: function() {            // Code to run right before request is sent
+                    console.log('Sending request...');
+                    $('button[type="submit"]').prop('disabled', true).text('Submitting...');
+                },
+                success: function(response, status, xhr) {  // Runs on successful HTTP 200 response
+                    console.log('Success:', response);
+                    if (response.status === 'success') {
+                        alert(response.message);
+                        window.location.href = 'carousel.php';
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function(xhr, status, error) {       // Runs if server returns an error (4xx, 5xx)
+                    console.error('Error:', xhr.responseText);
+                    alert('An error occurred: ' + error);
+                },
+                complete: function(xhr, status) {          // Runs AFTER success or error finishes
+                    console.log('Request completed.');
+                    $('button[type="submit"]').prop('disabled', false).text('Submit');
+                }
+            });
+        });
+    });
+    </script>
 
     <?php
     include 'includes/footer.php';

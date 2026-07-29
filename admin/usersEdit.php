@@ -1,6 +1,6 @@
 <?php
 // Include database connection
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 // Check if the user ID is provided in the URL
 if (isset($_GET['id'])) {

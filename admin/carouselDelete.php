@@ -1,6 +1,5 @@
 <?php 
-include 'connection.php';
-
+require_once __DIR__ . '/connection.php';
 // Validate and sanitize the ID from the URL
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     echo "<script>alert('Invalid carousel ID.'); window.location.href = 'carousel.php';</script>";

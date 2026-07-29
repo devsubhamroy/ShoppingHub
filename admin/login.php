@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+require_once __DIR__ . '/connection.php';
 
 // Redirect logged-in admins to the index page
 if (!empty($_SESSION['admin_id'])) {

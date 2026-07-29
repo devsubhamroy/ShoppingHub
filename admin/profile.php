@@ -1,6 +1,6 @@
 <?php
 // session_start(); 
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 include 'includes/header.php';
 include 'includes/navbar.php';
 include 'includes/sidebar.php';

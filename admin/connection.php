@@ -1,9 +1,16 @@
 <?php
-$conn= mysqli_connect('localhost', 'root', '', 'shoppinghub');
+$servername = "localhost"; // or your server IP
+$username = "root";
+$password = "";
+$dbname = "shoppinghub";
 
+// Create connection
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+
+// Check connection
 if (!$conn) {
-    echo "connection failed";
-
-} 
-
+    die("Connection failed: " . mysqli_connect_error());
+}
+// echo "Connected successfully";
+// mysqli_close($conn);
 ?>

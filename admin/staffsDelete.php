@@ -4,7 +4,7 @@ ob_start(); // Start output buffering
 include 'includes/header.php';
 include 'includes/navbar.php';
 include 'includes/sidebar.php';
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 echo $id = $_GET['id'];
 $sql = "delete from admin where admin_id = $id";
