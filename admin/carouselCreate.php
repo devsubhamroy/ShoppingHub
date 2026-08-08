@@ -116,7 +116,7 @@ include 'includes/sidebar.php';
                                 <input type="text" class="form-control" id="banner" name="name" placeholder="Enter banner name" required>
                             </div>
 
-                            
+
                             <div class="form-group">
                                 <label for="subtitle">Subtitle:</label>
                                 <input type="text" class="form-control" id="subtitle" name="subtitle" placeholder="Enter subtitle" required>
@@ -125,7 +125,7 @@ include 'includes/sidebar.php';
                                 <label for="title">Title:</label>
                                 <input type="text" class="form-control" id="title" name="title" placeholder="Enter title" required>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="status">Status:</label>
                                 <select class="form-control" id="status" name="status" required>
@@ -148,44 +148,44 @@ include 'includes/sidebar.php';
     </div>
 
     <script>
-    $(document).ready(function() {
-        $('#carouselForm').on('submit', function(e) {
-            e.preventDefault(); // Prevent standard form submit
+        $(document).ready(function() {
+            $('#carouselForm').on('submit', function(e) {
+                e.preventDefault(); // Prevent standard form submit
 
-            var formData = new FormData(this);
+                var formData = new FormData(this);
 
-            $.ajax({
-                url: 'carouselCreate.php',          // Target URL / API route
-                type: 'POST',                       // HTTP Method: POST
-                data: formData,                     // Form data sent to server
-                dataType: 'json',                   // Format of data expected back from server
-                processData: false,                 // Required for FormData
-                contentType: false,                 // Required for FormData
-                
-                beforeSend: function() {            // Code to run right before request is sent
-                    console.log('Sending request...');
-                    $('button[type="submit"]').prop('disabled', true).text('Submitting...');
-                },
-                success: function(response, status, xhr) {  // Runs on successful HTTP 200 response
-                    console.log('Success:', response);
-                    if (response.status === 'success') {
-                        alert(response.message);
-                        window.location.href = 'carousel.php';
-                    } else {
-                        alert(response.message);
+                $.ajax({
+                    url: 'carouselCreate.php', // Target URL / API route
+                    type: 'POST', // HTTP Method: POST
+                    data: formData, // Form data sent to server
+                    dataType: 'json', // Format of data expected back from server
+                    processData: false, // Required for FormData
+                    contentType: false, // Required for FormData
+
+                    beforeSend: function() { // Code to run right before request is sent
+                        console.log('Sending request...');
+                        $('button[type="submit"]').prop('disabled', true).text('Submitting...');
+                    },
+                    success: function(response, status, xhr) { // Runs on successful HTTP 200 response
+                        console.log('Success:', response);
+                        if (response.status === 'success') {
+                            alert(response.message);
+                            window.location.href = 'carousel.php';
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function(xhr, status, error) { // Runs if server returns an error (4xx, 5xx)
+                        console.error('Error:', xhr.responseText);
+                        alert('An error occurred: ' + error);
+                    },
+                    complete: function(xhr, status) { // Runs AFTER success or error finishes
+                        console.log('Request completed.');
+                        $('button[type="submit"]').prop('disabled', false).text('Submit');
                     }
-                },
-                error: function(xhr, status, error) {       // Runs if server returns an error (4xx, 5xx)
-                    console.error('Error:', xhr.responseText);
-                    alert('An error occurred: ' + error);
-                },
-                complete: function(xhr, status) {          // Runs AFTER success or error finishes
-                    console.log('Request completed.');
-                    $('button[type="submit"]').prop('disabled', false).text('Submit');
-                }
+                });
             });
         });
-    });
     </script>
 
     <?php
