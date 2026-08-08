@@ -1,5 +1,6 @@
 <?php
-include 'connection.php';
+// include 'connection.php';
+require_once __DIR__ . '/connection.php';
 include 'includes/header.php';
 include 'includes/navbar.php';
 include 'includes/sidebar.php';
@@ -108,7 +109,7 @@ if (!$sql_run) {
                                                     <?php
                                                     $date = strtotime($rows['created_at']);
                                                     echo date('d M, Y h:i A', $date);
-                                                    
+
                                                     ?>
                                                 </td>
                                                 <td>
@@ -175,12 +176,12 @@ if (!$sql_run) {
                                                             <img src="<?php echo $rows['image']; ?>" alt="Product Image" class="img-fluid" style="max-width: 40%; height: auto;">
                                                         </div>
                                                         <div class="row">
-                                                                <div class="col-md-6">
-                                                                   
-                                                                    <p><strong>Created:</strong> <?php $date = strtotime($rows['created_at']);
-                                                                                                    echo date('d M, Y h:i A', $date); ?></p>
-                                                                </div>
+                                                            <div class="col-md-6">
+
+                                                                <p><strong>Created:</strong> <?php $date = strtotime($rows['created_at']);
+                                                                                                echo date('d M, Y h:i A', $date); ?></p>
                                                             </div>
+                                                        </div>
                                                         <!-- Modal Footer -->
                                                         <div class="modal-footer">
                                                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -307,7 +308,7 @@ if (!$sql_run) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="post" action="staffsCreate.php" id="createStaffForm" enctype="multipart/form-data">
+                <form method="post"  id="createStaffForm" enctype="multipart/form-data">
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="firstname" class="form-label">First Name</label>
@@ -386,6 +387,52 @@ if (!$sql_run) {
                             <button type="submit" class="btn btn-primary" name="submitted">Add Staff</button>
                         </div>
                 </form>
+                <script>
+                    // AJAX for Create Staff Form
+                    $('#createStaffForm').on('submit', function(e) {
+                        e.preventDefault(); // Prevent standard page refresh
+
+                        var formData = new FormData(this);
+
+                        // Append the submit button name and AJAX flag
+                        formData.append('submitted', true);
+                        formData.append('ajax', true);
+
+                        var $submitBtn = $(this).find('button[type="submit"]');
+                        var originalBtnText = $submitBtn.text(); // Dynamically store button text
+
+                        $.ajax({
+                            url: 'staffsCreate.php',
+                            type: 'POST',
+                            data: formData,
+                            dataType: 'json',
+                            processData: false, // Required for FormData
+                            contentType: false, // Required for FormData
+
+                            beforeSend: function() {
+                                console.log('Sending request...');
+                                $submitBtn.prop('disabled', true).text('Adding...');
+                            },
+                            success: function(response) {
+                                console.log('Success:', response);
+                                if (response.status === 'success') {
+                                    alert(response.message);
+                                    window.location.href = 'staffs.php';
+                                } else {
+                                    alert(response.message || 'Something went wrong!');
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error:', xhr.responseText);
+                                alert('An error occurred: ' + error);
+                            },
+                            complete: function() {
+                                console.log('Request completed.');
+                                $submitBtn.prop('disabled', false).text(originalBtnText);
+                            }
+                        });
+                    });
+                </script>
             </div>
         </div>
     </div>
@@ -419,6 +466,7 @@ if (!$sql_run) {
                 }
             }
         });
+
     });
 
 

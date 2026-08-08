@@ -1,9 +1,16 @@
 <?php
-// Include database connection
-include 'connection.php';
+ob_start(); // Start output buffering
+require_once __DIR__ . '/connection.php';
+
+// Detect if it is an AJAX request
+$is_ajax = (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') || isset($_POST['ajax']);
+
+if ($is_ajax) {
+    header('Content-Type: application/json');
+}
 
 // Check if the form is submitted
-if (isset($_POST['submitted'])) {
+if (isset($_POST['submitted']) || $is_ajax) {
     // Retrieve and sanitize form data
     $firstname = mysqli_real_escape_string($conn, $_POST['firstname']);
     $lastname = mysqli_real_escape_string($conn, $_POST['lastname']);
@@ -20,7 +27,7 @@ if (isset($_POST['submitted'])) {
     // Function to upload an image and return the file path
     function uploadImage($file, $conn)
     {
-        if (isset($file) && $file['error'] == 0) {
+        if (isset($file) && $file['error'] == UPLOAD_ERR_OK) {
             $file_name = rand(111111111, 999999999) . '_' . basename($file['name']); // Generate a unique filename
             $file_path = 'uploads/' . $file_name; // Path to save the file
 
@@ -43,10 +50,17 @@ if (isset($_POST['submitted'])) {
     $check_email = "SELECT * FROM admin WHERE email = '$email' OR phone = '$phone'";
     $result = mysqli_query($conn, $check_email);
     if (mysqli_num_rows($result) > 0) {
-        echo "<script>
-                alert('Email or phone number already exists!');
-                window.location.href = 'staffs.php';
-            </script>";
+        if ($is_ajax) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Email or phone number already exists!'
+            ]);
+        } else {
+            echo "<script>
+                    alert('Email or phone number already exists!');
+                    window.location.href = 'staffs.php';
+                </script>";
+        }
         exit();
     }
 
@@ -84,30 +98,54 @@ if (isset($_POST['submitted'])) {
                 )";
 
         if (mysqli_query($conn, $sql)) {
-            // Success message and redirect
-            echo "<script>
-                    alert('Staff added successfully!');
-                    window.location.href = 'staffs.php';
-                </script>";
+            if ($is_ajax) {
+                echo json_encode([
+                    'status' => 'success',
+                    'message' => 'Staff added successfully!'
+                ]);
+            } else {
+                echo "<script>
+                        alert('Staff added successfully!');
+                        window.location.href = 'staffs.php';
+                    </script>";
+            }
         } else {
-            // Error message if the query fails
+            if ($is_ajax) {
+                echo json_encode([
+                    'status' => 'error',
+                    'message' => 'Error: ' . mysqli_error($conn)
+                ]);
+            } else {
+                echo "<script>
+                        alert('Error: " . mysqli_error($conn) . "');
+                        window.location.href = 'staffs.php';
+                    </script>";
+            }
+        }
+    } else {
+        if ($is_ajax) {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Error uploading main image.'
+            ]);
+        } else {
             echo "<script>
-                    alert('Error: " . mysqli_error($conn) . "');
+                    alert('Error uploading main image.');
                     window.location.href = 'staffs.php';
                 </script>";
         }
+    }
+} else {
+    if ($is_ajax) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Form not submitted!'
+        ]);
     } else {
-        // Error message if the main image upload fails
         echo "<script>
-                alert('Error uploading main image.');
+                alert('Form not submitted!');
                 window.location.href = 'staffs.php';
             </script>";
     }
-} else {
-    // Redirect if the form is not submitted
-    echo "<script>
-            alert('Form not submitted!');
-            window.location.href = 'staffs.php';
-        </script>";
 }
 ?>

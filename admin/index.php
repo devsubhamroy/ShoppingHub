@@ -8,8 +8,6 @@ if (empty($_SESSION['admin_id'])) {
     exit();
 }
 
-
-
 ?>
 <div class="app-wrapper">
     <main class="app-main"> <!--begin::App Content Header-->

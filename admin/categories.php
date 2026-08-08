@@ -1,6 +1,8 @@
 <?php
 // session_start();
-include 'connection.php'; // Database connection
+// include 'connection.php'; // Database connection
+require_once __DIR__ . '/connection.php';
+
 include 'includes/header.php'; // Header file
 include 'includes/navbar.php'; // Navbar file
 include 'includes/sidebar.php'; // Sidebar file
@@ -11,7 +13,7 @@ if (empty($_SESSION['admin_id'])) {
 }
 
 // Fetch categories from the database
-$sql = "SELECT * FROM categories ORDER BY id DESC";
+$sql = "SELECT * FROM categories ORDER BY id ASC";
 $sql_run = mysqli_query($conn, $sql);
 
 if (!$sql_run) {
@@ -151,7 +153,7 @@ if (!$sql_run) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="post" action="categoriesCreate.php">
+                <form method="post"  id="createCategory">
                     <div class="mb-3">
                         <label for="categoryName" class="form-label">Category Name</label>
                         <input type="text" class="form-control" name="categoryName" required>
@@ -171,6 +173,53 @@ if (!$sql_run) {
             </div>
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            $('#createCategory').on('submit', function(e) {
+                e.preventDefault(); // Prevent standard page refresh
+
+                var formData = new FormData(this);
+
+                // Append the submit button name manually if your PHP checks isset($_POST['createCategory'])
+                formData.append('createCategory', true);
+
+                var $submitBtn = $(this).find('button[type="submit"]');
+                var originalBtnText = $submitBtn.text(); // Dynamically store "Create Category"
+
+                $.ajax({
+                    url: 'categoriesCreate.php',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    processData: false, // Required for FormData
+                    contentType: false, // Required for FormData
+
+                    beforeSend: function() {
+                        console.log('Sending request...');
+                        $submitBtn.prop('disabled', true).text('Creating...');
+                    },
+                    success: function(response) {
+                        console.log('Success:', response);
+                        if (response.status === 'success') {
+                            alert(response.message);
+                            window.location.href = 'categories.php';
+                        } else {
+                            alert(response.message || 'Something went wrong!');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error:', xhr.responseText);
+                        alert('An error occurred: ' + error);
+                    },
+                    complete: function() {
+                        console.log('Request completed.');
+                        // Restores original text ("Create Category")
+                        $submitBtn.prop('disabled', false).text(originalBtnText);
+                    }
+                });
+            });
+        });
+    </script>
 </div>
 
 <!-- Include DataTables Script -->
@@ -190,7 +239,9 @@ if (!$sql_run) {
             "autoWidth": false,
             "responsive": true,
             "pageLength": 10,
-            "order": [[0, 'desc']],
+            "order": [
+                [0, 'desc']
+            ],
             "lengthMenu": [
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
